@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tug of Knowledge: Tarik Tambang Merah Putih</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #0f172a;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow: hidden;
+        }
+        .font-header {
+            font-family: 'Fredoka One', cursive;
+        }
+        /* Custom Keyframe Animations */
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        @keyframes pull-red {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.05) translateX(-15px); }
+        }
+        @keyframes pull-white {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.05) translateX(15px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 3s ease-in-out infinite;
+        }
+        .animate-pull-red {
+            animation: pull-red 0.5s ease-in-out;
+        }
+        .animate-pull-white {
+            animation: pull-white 0.5s ease-in-out;
+        }
+        .shake-effect {
+            animation: shake 0.2s ease-in-out 2;
+        }
+        /* Hide scrollbars */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen flex items-center justify-center p-4">
+
+    <!-- Container Game Utama (Rasio 16:9 yang Terkunci) -->
+    <div id="game-container" class="relative w-[1280px] h-[720px] bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-700 flex flex-col justify-between">
+        
+        <!-- ================= LOBBY SCREEN ================= -->
+        <div id="lobby-screen" class="absolute inset-0 z-30 flex flex-col justify-between p-8 bg-gradient-to-b from-sky-400 via-sky-300 to-emerald-400">
+            <!-- Header Kemerdekaan -->
+            <div class="text-center mt-4">
+                <div class="inline-block bg-red-600 text-white font-header px-6 py-2 rounded-full text-sm uppercase tracking-widest shadow-md border-2 border-white mb-2">
+                    Edisi Pendidikan Kewarganegaraan (PKn)
+                </div>
+                <h1 class="text-5xl font-header text-slate-800 drop-shadow-lg tracking-wide">
+                    TUG OF KNOWLEDGE
+                </h1>
+                <p class="text-xl font-bold text-red-700 mt-1">Tarik Tambang Merah Putih</p>
+            </div>
+
+            <!-- Panel Pengaturan Tim (Dual-side Friendly) -->
+            <div class="grid grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
+                <!-- Tim Merah (Kiri) -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 border-b-8 border-red-600 shadow-xl flex flex-col items-center">
+                    <div class="w-24 h-24 bg-red-100 rounded-full border-4 border-red-500 flex items-center justify-center shadow-inner relative overflow-hidden mb-4 p-2">
+                        <!-- Avatar Gambar Tim Merah -->
+                        <img src="https://i.imgur.com/UWwvYRF.png" alt="Avatar Tim Merah" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/96x96/EF4444/FFFFFF?text=Merah'"/>
+                    </div>
+                    <span class="text-xs font-bold text-red-500 tracking-wider uppercase mb-1">Tim Sisi Kiri</span>
+                    <input type="text" id="team-red-name" value="Tim Merah" class="w-full text-center font-bold text-lg border-2 border-red-300 rounded-lg py-2 focus:outline-none focus:border-red-500 text-slate-800" />
+                </div>
+
+                <!-- Tim Putih (Kanan) -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 border-b-8 border-slate-300 shadow-xl flex flex-col items-center">
+                    <div class="w-24 h-24 bg-slate-100 rounded-full border-4 border-slate-300 flex items-center justify-center shadow-inner relative overflow-hidden mb-4">
+                        <!-- Avatar Tim Putih (SVG) -->
+                        <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="24" r="16" fill="#FED7AA"/>
+                            <path d="M12 56C12 44 20 40 32 40C44 40 52 44 52 56" fill="#475569"/>
+                            <!-- Ikat Kepala Merah-Putih -->
+                            <rect x="18" y="14" width="28" height="6" rx="2" fill="#DC2626"/>
+                            <rect x="18" y="17" width="28" height="3" rx="1" fill="#FFFFFF"/>
+                            <!-- Mata & Senyum -->
+                            <circle cx="27" cy="24" r="2" fill="#1E293B"/>
+                            <circle cx="37" cy="24" r="2" fill="#1E293B"/>
+                            <path d="M28 30C28 30 30 32 32 32C34 32 36 30 36 30" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-bold text-slate-500 tracking-wider uppercase mb-1">Tim Sisi Kanan</span>
+                    <input type="text" id="team-white-name" value="Tim Putih" class="w-full text-center font-bold text-lg border-2 border-slate-300 rounded-lg py-2 focus:outline-none focus:border-slate-500 text-slate-800" />
+                </div>
+            </div>
+
+            <!-- Tombol Mulai Pertandingan -->
+            <div class="text-center mb-4">
+                <button onclick="startGame()" class="px-12 py-5 bg-gradient-to-r from-red-600 to-red-500 text-white font-header text-2xl rounded-2xl shadow-lg border-b-4 border-red-800 hover:brightness-110 active:scale-95 transition-all transform tracking-wide">
+                    MULAI PERTANDINGAN!
+                </button>
+                <p class="text-xs text-slate-700 font-semibold mt-3">Disarankan untuk digunakan pada Layar Sentuh / Interactive Flat Panel (IFP)</p>
+            </div>
+        </div>
+
+        <!-- ================= INDONESIAN LANDSCAPE BACKGROUND & ROPE STAGE ================= -->
+        <div class="relative w-full h-[380px] bg-gradient-to-b from-sky-300 to-sky-100 overflow-hidden select-none border-b-4 border-emerald-600 flex-none">
+            <!-- Clouds & Sun in the background -->
+            <div class="absolute top-12 left-12 w-28 h-9 bg-white/80 rounded-full filter blur-[1px]"></div>
+            <div class="absolute top-20 right-28 w-36 h-11 bg-white/80 rounded-full filter blur-[1px]"></div>
+            
+            <!-- Sun -->
+            <div class="absolute top-8 left-1/2 -translate-x-1/2 w-20 h-20 bg-amber-200 rounded-full opacity-60 filter blur-sm"></div>
+
+            <!-- Bendera Merah Putih Agung (Tengah Background) -->
+            <div class="absolute bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="w-1.5 h-44 bg-slate-400 rounded-full relative shadow-md">
+                    <!-- Flag cloth -->
+                    <div class="absolute top-3 left-1.5 w-16 h-10 flex flex-col shadow-md rounded-r-sm overflow-hidden animate-bounce-slow">
+                        <div class="h-1/2 bg-red-600"></div>
+                        <div class="h-1/2 bg-white"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ground (Emerald Grasslands) -->
+            <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-emerald-500 to-emerald-400 flex items-end justify-center">
+                <!-- Center Line Marker -->
+                <div class="w-2 h-20 bg-yellow-400 opacity-80 shadow-md"></div>
+            </div>
+
+            <!-- TARIK TAMBANG STAGE (Rope & Competitors) -->
+            <div class="absolute inset-x-0 bottom-10 h-28 flex items-center justify-between px-20 z-10">
+                
+                <!-- Tim Kiri (Merah) Puller -->
+                <div id="red-pullers" class="flex flex-col items-center transition-all duration-300">
+                    <div id="red-char-label" class="bg-red-100 text-xs font-bold px-3 py-0.5 rounded-full border border-red-500 mb-1.5 text-red-600 shadow-md">
+                        Pejuang Merah
+                    </div>
+                    <!-- Karakter Tunggal Merah menggunakan gambar custom dengan modifikasi mirroring hiasan -->
+                    <img src="https://i.imgur.com/UWwvYRF.png" alt="Pejuang Merah" class="w-24 h-26 object-contain transform scale-x-[-1]" onerror="this.onerror=null; this.src='https://placehold.co/96x104/EF4444/FFFFFF?text=Merah'"/>
+                </div>
+
+                <!-- MAIN ROPE AND MARKER FLAG CONTAINER -->
+                <div class="flex-1 relative h-6 mx-4 flex items-center">
+                    <!-- The Rope -->
+                    <div class="absolute left-0 right-0 h-4 bg-amber-800 rounded-full shadow border-y border-amber-950 flex overflow-hidden">
+                        <div class="w-full h-full bg-[linear-gradient(45deg,#78350f_25%,transparent_25%,transparent_50%,#78350f_50%,#78350f_75%,transparent_75%,transparent)] bg-[length:16px_16px]"></div>
+                    </div>
+                    <!-- Tug-of-war Flag Marker -->
+                    <div id="rope-marker" class="absolute w-8 h-12 -mt-4 transition-all duration-500 ease-out flex flex-col items-center" style="left: 50%;">
+                        <div class="w-5 h-4 flex flex-col border border-slate-800 shadow-md">
+                            <div class="h-1/2 bg-red-600"></div>
+                            <div class="h-1/2 bg-white"></div>
+                        </div>
+                        <div class="w-3 h-3 bg-yellow-400 rounded-full border border-slate-800 mt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Tim Kanan (Putih) Puller -->
+                <div id="white-pullers" class="flex flex-col items-center transition-all duration-300">
+                    <div id="white-char-label" class="bg-slate-100 text-xs font-bold px-3 py-0.5 rounded-full border border-slate-300 mb-1.5 text-slate-600 shadow-md">
+                        Pejuang Putih
+                    </div>
+                    <svg class="w-24 h-26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Head / Kepala -->
+                        <circle cx="32" cy="18" r="14" fill="#FED7AA"/>
+                        <!-- Ikat Kepala Merah Putih -->
+                        <rect x="18" y="8" width="28" height="6" rx="1.5" fill="#DC2626"/>
+                        <rect x="18" y="11" width="28" height="3" rx="0.5" fill="#FFFFFF"/>
+                        <!-- Detail Rambut Pejuang -->
+                        <path d="M18 14C16 18 15 22 18 24C19 21 19 16 18 14Z" fill="#1E293B"/>
+                        <path d="M46 14C48 18 49 22 46 24C45 21 45 16 46 14Z" fill="#1E293B"/>
+                        <!-- Eyes and Expression -->
+                        <path d="M25 19L29 18" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M39 19L35 18" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="27" cy="22" r="2.5" fill="#1E293B"/>
+                        <circle cx="37" cy="22" r="2.5" fill="#1E293B"/>
+                        <!-- Determined Smile -->
+                        <path d="M28 28C30 30 34 30 36 28" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Body -->
+                        <path d="M12 46C12 34 20 30 32 30C44 30 52 34 52 46V58H12V46Z" fill="#E2E8F0"/>
+                        <!-- Hands Holding Rope -->
+                        <circle cx="18" cy="38" r="5" fill="#FED7AA"/>
+                        <circle cx="24" cy="42" r="5" fill="#FED7AA"/>
+                    </svg>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= PLAY ZONE (PILIHAN JAWABAN JAUH LEBIH BESAR & DOMINAN) ================= -->
+        <div class="h-[340px] bg-slate-900 grid grid-cols-2 gap-4 p-4 relative z-10 flex-none">
+            <!-- Center Divider with Timer Circle -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-0.5">
+                <!-- Dynamic Timer Indicator -->
+                <div class="relative w-14 h-14 bg-slate-800 rounded-full border-4 border-amber-400 flex items-center justify-center shadow-lg">
+                    <span id="game-timer" class="text-xl font-header text-amber-300">15</span>
+                </div>
+                <div class="bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-600 text-[9px] font-bold text-slate-300 uppercase tracking-widest shadow-md">
+                    Detik
+                </div>
+            </div>
+
+            <!-- SISI KIRI: TIM MERAH INTERFACE (KOLOM PERTANYAAN DIKETATKAN) -->
+            <div class="bg-red-950/20 border border-red-500/20 rounded-2xl p-3 flex flex-col relative h-full">
+                <!-- Status & Name -->
+                <div class="flex justify-between items-center mb-1.5 flex-none">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-red-600 rounded-full animate-ping"></span>
+                        <h3 id="display-red-team" class="font-header text-red-200 text-sm uppercase tracking-wide">Tim Merah</h3>
+                    </div>
+                    <!-- Indicator State -->
+                    <div id="red-feedback" class="text-[10px] font-bold text-slate-400">Siap Menjawab</div>
+                </div>
+
+                <!-- Kolom Pertanyaan Ramping (Tinggi Tetap Minimal: h-[60px]) -->
+                <div class="bg-slate-800/95 border border-red-900/40 rounded-lg px-2.5 py-2 flex-none h-[62px] flex flex-col justify-center mb-2.5 shadow-inner">
+                    <span id="red-q-level" class="text-[9px] font-bold text-red-400 uppercase tracking-wider block mb-0.5">Membaca Soal...</span>
+                    <p id="red-question-text" class="text-[11px] sm:text-xs font-semibold text-slate-200 leading-snug line-clamp-2">
+                        Menunggu pertandingan dimulai...
+                    </p>
+                </div>
+
+                <!-- Tombol Pilihan Jawaban Mengisi Sisa Ruang (flex-1) -->
+                <div class="grid grid-cols-2 gap-2 flex-1" id="red-options-container">
+                    <button class="bg-slate-800 text-slate-300 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 text-left text-xs flex items-center gap-2 transition-all h-full">
+                        <span class="bg-red-600 text-white w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0">A</span>
+                        <span>Opsi Jawaban</span>
+                    </button>
+                    <button class="bg-slate-800 text-slate-300 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 text-left text-xs flex items-center gap-2 transition-all h-full">
+                        <span class="bg-red-600 text-white w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0">B</span>
+                        <span>Opsi Jawaban</span>
+                    </button>
+                    <button class="bg-slate-800 text-slate-300 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 text-left text-xs flex items-center gap-2 transition-all h-full">
+                        <span class="bg-red-600 text-white w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0">C</span>
+                        <span>Opsi Jawaban</span>
+                    </button>
+                    <button class="bg-slate-800 text-slate-300 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 text-left text-xs flex items-center gap-2 transition-all h-full">
+                        <span class="bg-red-600 text-white w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0">D</span>
+                        <span>Opsi Jawaban</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SISI KANAN: TIM PUTIH INTERFACE (KOLOM PERTANYAAN DIKETATKAN) -->
+            <div class="bg-slate-800/10 border border-slate-700/40 rounded-2xl p-3 flex flex-col relative h-full">
+                <!-- Status & Name -->
+                <div class="flex justify-between items-center mb-1.5 flex-none">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-slate-300 rounded-full animate-ping"></span>
+                        <h3 id="display-white-team" class="font-header text-slate-200 text-sm uppercase tracking-wide">Tim Putih</h3>
+                    </div>
+                    <!-- Indicator State -->
+                    <div id="white-feedback" class="text-[10px] font-bold text-slate-400">Siap Menjawab</div>
+                </div>
+
+                <!-- Kolom Pertanyaan Ramping (Tinggi Tetap Minimal: h-[60px]) -->
+                <div class="bg-slate-800/95 border border-slate-700/40 rounded-lg px-2.5 py-2 flex-none h-[62px] flex flex-col justify-center mb-2.5 shadow-inner">
+                    <span id="white-q-level" class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mb-0.5">Membaca Soal...</span>
+                    <p id="white-question-text" class="text-[11px] sm:text-xs font-semibold text-slate-200 leading-snug line-clamp-2">
+                        Menunggu pertandingan dimulai...
+                    </p>
+                </div>
+
+                <!-- Tombol Pilihan Jawaban Mengisi Sisa Ruang (flex-1) -->
+                <div class="grid grid-cols-2 gap-2 flex-1" id="white-options-container">
+                    <button class="bg-slate-800 text-slate-300 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 text-left text-xs flex items-center gap-2 transition-all h-full">
+                        <span class="bg-slate-400 text-slate-900 w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0">A</span>
+                        <span>Opsi Jawaban</span>
+                    </button>
+                    <button class="bg-slate-800 text-slate-300 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 text-left text-xs flex items-center gap-2 transition-all h-full">
+                        <span class="bg-slate-400 text-slate-900 w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0">B</span>
+                        <span>Opsi Jawaban</span>
+                    </button>
+                    <button class="bg-slate-800 text-slate-300 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 text-left text-xs flex items-center gap-2 transition-all h-full">
+                        <span class="bg-slate-400 text-slate-900 w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0">C</span>
+                        <span>Opsi Jawaban</span>
+                    </button>
+                    <button class="bg-slate-800 text-slate-300 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 text-left text-xs flex items-center gap-2 transition-all h-full">
+                        <span class="bg-slate-400 text-slate-900 w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0">D</span>
+                        <span>Opsi Jawaban</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ROUND EXPLANATION & CONTROL BAR ================= -->
+        <div id="round-control-bar" class="absolute bottom-0 inset-x-0 h-28 bg-slate-950/95 border-t border-slate-800 p-4 flex items-center justify-between z-20 hidden">
+            <div class="flex-1 mr-4">
+                <h4 class="text-amber-400 font-bold text-sm">Penjelasan PKn:</h4>
+                <p id="question-explanation" class="text-xs text-slate-300 line-clamp-2 mt-0.5">
+                    Kitab Sutasoma adalah karya Mpu Tantular yang memuat kalimat legendaris "Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa".
+                </p>
+            </div>
+            <button onclick="nextRound()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-header text-lg px-8 py-3 rounded-xl shadow-lg active:scale-95 transition-all whitespace-nowrap">
+                Lanjut Pertandingan
+            </button>
+        </div>
+
+        <!-- ================= GAME OVER / VICTORY OVERLAY ================= -->
+        <div id="victory-overlay" class="absolute inset-0 bg-slate-950/95 z-40 flex flex-col items-center justify-center p-8 hidden">
+            <div class="absolute inset-0 pointer-events-none overflow-hidden" id="confetti-holder"></div>
+            
+            <div class="text-center z-10 max-w-lg">
+                <!-- Trophy SVG -->
+                <svg class="w-32 h-32 mx-auto mb-4 text-amber-400 animate-bounce-slow" viewBox="0 0 64 64" fill="currentColor">
+                    <path d="M12 12V18C12 26 18 30 26 31V44H20C18 44 18 48 20 48H44C46 48 46 44 44 44H38V31C46 30 52 26 52 18V12H12ZM16 16H22V24C22 24 16 22 16 16ZM48 16C48 22 42 24 42 24V16H48ZM32 52H20C18 52 18 56 20 56H44C46 56 46 52 44 52H32Z"/>
+                </svg>
+
+                <h2 id="victory-title" class="text-4xl font-header text-white uppercase tracking-wider mb-2">
+                    Tim Merah MENANG!
+                </h2>
+                <p id="victory-subtitle" class="text-lg text-slate-300 font-medium mb-6">
+                    Kekuatan nasionalisme dan kepemimpinan yang tangguh!
+                </p>
+
+                <!-- Statistics Card -->
+                <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 mb-6 grid grid-cols-2 gap-4 text-left">
+                    <div>
+                        <span class="text-xs text-slate-400 block">Akurasi Tim Merah</span>
+                        <span id="stat-red-acc" class="text-lg font-bold text-red-400">85%</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">Akurasi Tim Putih</span>
+                        <span id="stat-white-acc" class="text-lg font-bold text-slate-100">70%</span>
+                    </div>
+                </div>
+
+                <button onclick="resetGame()" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-header text-xl rounded-2xl shadow-xl transition-all">
+                    Main Lagi!
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SOUND SYNTHESIZER AND GAME MECHANICS -->
+    <script>
+        // --- Web Audio Synthesizer (No external assets required!) ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSynthSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now); // A3
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.3);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'tick') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'victory') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const noteOsc = audioCtx.createOscillator();
+                        const noteGain = audioCtx.createGain();
+                        noteOsc.connect(noteGain);
+                        noteGain.connect(audioCtx.destination);
+                        
+                        noteOsc.type = 'triangle';
+                        noteOsc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        noteGain.gain.setValueAtTime(0.15, now + idx * 0.12);
+                        noteGain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.3);
+                        noteOsc.start(now + idx * 0.12);
+                        noteOsc.stop(now + idx * 0.12 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.log("Audio contexts not supported or blocked");
+            }
+        }
+
+        // --- Question Bank (Pendidikan Kewarganegaraan) ---
+        const questionBank = [
+            {
+                id: "PKN_001",
+                level: "easy",
+                question: "Sikap yang mencerminkan pengamalan sila ketiga Pancasila di lingkungan sekolah adalah...",
+                options: [
+                    { key: "A", text: "Memilih-milih teman saat belajar kelompok", is_correct: false },
+                    { key: "B", text: "Mengikuti upacara bendera dengan khidmat", is_correct: true },
+                    { key: "C", text: "Memaksakan kehendak kepada ketua kelas", is_correct: false },
+                    { key: "D", text: "Mencontek saat ujian berlangsung", is_correct: false }
+                ],
+                explanation: "Upacara bendera menumbuhkan rasa persatuan, patriotisme, dan cinta tanah air, sesuai dengan nilai sila ke-3 Pancasila."
+            },
+            {
+                id: "PKN_002",
+                level: "medium",
+                question: "Berdasarkan UUD 1945, lembaga negara yang memiliki wewenang untuk menguji undang-undang terhadap UUD adalah...",
+                options: [
+                    { key: "A", text: "Mahkamah Agung (MA)", is_correct: false },
+                    { key: "B", text: "Komisi Yudisial (KY)", is_correct: false },
+                    { key: "C", text: "Mahkamah Konstitusi (MK)", is_correct: true },
+                    { key: "D", text: "Dewan Perwakilan Rakyat (DPR)", is_correct: false }
+                ],
+                explanation: "Mahkamah Konstitusi (MK) berwenang menguji undang-undang terhadap Undang-Undang Dasar Negara Republik Indonesia Tahun 1945."
+            },
+            {
+                id: "PKN_003",
+                level: "hard",
+                question: "Keberagaman suku dan budaya di Indonesia disatukan oleh semboyan Bhinneka Tunggal Ika yang diambil dari kitab...",
+                options: [
+                    { key: "A", text: "Sutasoma karya Mpu Tantular", is_correct: true },
+                    { key: "B", text: "Negarakertagama karya Mpu Prapanca", is_correct: false },
+                    { key: "C", text: "Arjunawiwaha karya Mpu Kanwa", is_correct: false },
+                    { key: "D", text: "Bharatayuddha karya Mpu Sedah", is_correct: false }
+                ],
+                explanation: "Kalimat Bhinneka Tunggal Ika dipetik dari Kakawin Sutasoma karangan Mpu Tantular pada masa kerajaan Majapahit."
+            },
+            {
+                id: "PKN_004",
+                level: "easy",
+                question: "Simbol sila keempat Pancasila yang bermakna musyawarah dan gotong royong adalah...",
+                options: [
+                    { key: "A", text: "Pohon Beringin", is_correct: false },
+                    { key: "B", text: "Padi dan Kapas", is_correct: false },
+                    { key: "C", text: "Kepala Banteng", is_correct: true },
+                    { key: "D", text: "Bintang Emas", is_correct: false }
+                ],
+                explanation: "Kepala banteng melambangkan sila keempat karena banteng merupakan hewan sosial yang suka berkumpul, sama seperti manusia saat bermusyawarah."
+            },
+            {
+                id: "PKN_005",
+                level: "medium",
+                question: "Siapakah tokoh nasional yang merumuskan konsep rumusan Pancasila pertama kali pada sidang BPUPKI tanggal 1 Juni 1945?",
+                options: [
+                    { key: "A", text: "Ir. Soekarno", is_correct: true },
+                    { key: "B", text: "Drs. Mohammad Hatta", is_correct: false },
+                    { key: "C", text: "Mr. Mohammad Yamin", is_correct: false },
+                    { key: "D", text: "Prof. Dr. Soepomo", is_correct: false }
+                ],
+                explanation: "Ir. Soekarno mengemukakan pidato legendaris mengenai lima dasar negara yang dinamakan Pancasila pada 1 Juni 1945."
+            },
+            {
+                id: "PKN_006",
+                level: "hard",
+                question: "Kekuasaan tertinggi negara untuk mengatur rumah tangganya sendiri tanpa campur tangan negara asing dinamakan...",
+                options: [
+                    { key: "A", text: "Kedaulatan ke dalam", is_correct: true },
+                    { key: "B", text: "Kedaulatan ke luar", is_correct: false },
+                    { key: "C", text: "Kedaulatan mutlak", is_correct: false },
+                    { key: "D", text: "Kekuasaan yudikatif", is_correct: false }
+                ],
+                explanation: "Kedaulatan ke dalam (internal sovereignty) adalah kekuasaan tertinggi negara untuk mengelola pemerintahan wilayahnya tanpa intervensi pihak luar."
+            }
+        ];
+
+        // --- Game State Variables ---
+        let currentQuestionIdx = 0;
+        let ropePosition = 50;
+        let timerVal = 15;
+        let timerInterval = null;
+        let activeQuestion = null;
+        
+        let redAnswered = false;
+        let whiteAnswered = false;
+        let redAnswerKey = null;
+        let whiteAnswerKey = null;
+        
+        let redAnswerTime = 0;
+        let whiteAnswerTime = 0;
+        let questionStartTime = 0;
+
+        let redStats = { correct: 0, total: 0 };
+        let whiteStats = { correct: 0, total: 0 };
+
+        let teamRedName = "Tim Merah";
+        let teamWhiteName = "Tim Putih";
+
+        const basePullForces = {
+            easy: 10,
+            medium: 15,
+            hard: 25
+        };
+        const wrongPenalty = -5;
+        const maxSpeedBonus = 5;
+
+        // --- Core Functions ---
+
+        function startGame() {
+            playSynthSound('click');
+            
+            teamRedName = document.getElementById('team-red-name').value.trim() || "Tim Merah";
+            teamWhiteName = document.getElementById('team-white-name').value.trim() || "Tim Putih";
+
+            document.getElementById('display-red-team').innerText = teamRedName;
+            document.getElementById('display-white-team').innerText = teamWhiteName;
+            document.getElementById('red-char-label').innerText = teamRedName;
+            document.getElementById('white-char-label').innerText = teamWhiteName;
+
+            document.getElementById('lobby-screen').classList.add('hidden');
+            
+            ropePosition = 50;
+            currentQuestionIdx = 0;
+            redStats = { correct: 0, total: 0 };
+            whiteStats = { correct: 0, total: 0 };
+            
+            updateRopeUI();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIdx >= questionBank.length) {
+                shuffleQuestions();
+                currentQuestionIdx = 0;
+            }
+
+            activeQuestion = questionBank[currentQuestionIdx];
+            
+            redAnswered = false;
+            whiteAnswered = false;
+            redAnswerKey = null;
+            whiteAnswerKey = null;
+            
+            document.getElementById('round-control-bar').classList.add('hidden');
+
+            document.getElementById('red-feedback').innerText = "Siap Menjawab...";
+            document.getElementById('red-feedback').className = "text-[10px] font-bold text-slate-400";
+            document.getElementById('white-feedback').innerText = "Siap Menjawab...";
+            document.getElementById('white-feedback').className = "text-[10px] font-bold text-slate-400";
+
+            document.getElementById('red-q-level').innerText = `Level: ${activeQuestion.level.toUpperCase()}`;
+            document.getElementById('red-question-text').innerText = activeQuestion.question;
+
+            document.getElementById('white-q-level').innerText = `Level: ${activeQuestion.level.toUpperCase()}`;
+            document.getElementById('white-question-text').innerText = activeQuestion.question;
+
+            renderOptions('red', activeQuestion.options);
+            renderOptions('white', activeQuestion.options);
+
+            timerVal = 15;
+            document.getElementById('game-timer').innerText = timerVal;
+            document.getElementById('game-timer').parentElement.className = "relative w-14 h-14 bg-slate-800 rounded-full border-4 border-amber-400 flex items-center justify-center shadow-lg";
+
+            questionStartTime = Date.now();
+            
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timerVal--;
+                document.getElementById('game-timer').innerText = timerVal;
+                
+                if (timerVal <= 4) {
+                    document.getElementById('game-timer').parentElement.className = "relative w-14 h-14 bg-red-900 rounded-full border-4 border-red-500 flex items-center justify-center shadow-lg animate-pulse";
+                    playSynthSound('tick');
+                } else {
+                    playSynthSound('tick');
+                }
+
+                if (timerVal <= 0) {
+                    clearInterval(timerInterval);
+                    evaluateRound();
+                }
+            }, 1000);
+        }
+
+        function shuffleQuestions() {
+            questionBank.sort(() => Math.random() - 0.5);
+        }
+
+        function renderOptions(side, options) {
+            const container = document.getElementById(`${side}-options-container`);
+            container.innerHTML = '';
+            
+            const badgeColor = side === 'red' ? 'bg-red-600 text-white' : 'bg-slate-400 text-slate-900';
+            
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "bg-slate-800 text-slate-200 font-bold p-2.5 rounded-xl border border-slate-700 hover:bg-slate-700 hover:border-slate-500 text-left text-xs flex items-center gap-1.5 transition-all active:scale-95 h-full w-full";
+                btn.innerHTML = `
+                    <span class="${badgeColor} w-5 h-5 rounded-md flex items-center justify-center text-[10px] shrink-0 font-header">${opt.key}</span>
+                    <span class="leading-tight text-[10px] sm:text-[11px]">${opt.text}</span>
+                `;
+                btn.onclick = () => submitAnswer(side, opt.key);
+                container.appendChild(btn);
+            });
+        }
+
+        function submitAnswer(side, optionKey) {
+            if (side === 'red' && redAnswered) return;
+            if (side === 'white' && whiteAnswered) return;
+
+            playSynthSound('click');
+            const timeTaken = Date.now() - questionStartTime;
+
+            if (side === 'red') {
+                redAnswered = true;
+                redAnswerKey = optionKey;
+                redAnswerTime = timeTaken;
+                document.getElementById('red-feedback').innerText = "Terkunci!";
+                document.getElementById('red-feedback').className = "text-[10px] font-bold text-red-400";
+                freezePanel('red');
+            } else {
+                whiteAnswered = true;
+                whiteAnswerKey = optionKey;
+                whiteAnswerTime = timeTaken;
+                document.getElementById('white-feedback').innerText = "Terkunci!";
+                document.getElementById('white-feedback').className = "text-[10px] font-bold text-slate-300";
+                freezePanel('white');
+            }
+
+            if (redAnswered && whiteAnswered) {
+                clearInterval(timerInterval);
+                evaluateRound();
+            }
+        }
+
+        function freezePanel(side) {
+            const container = document.getElementById(`${side}-options-container`);
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('opacity-60', 'cursor-not-allowed');
+            });
+        }
+
+        function evaluateRound() {
+            clearInterval(timerInterval);
+
+            const correctOpt = activeQuestion.options.find(opt => opt.is_correct);
+            const correctKey = correctOpt.key;
+
+            const isRedCorrect = redAnswerKey === correctKey;
+            const isWhiteCorrect = whiteAnswerKey === correctKey;
+
+            if (redAnswered) {
+                redStats.total++;
+                if (isRedCorrect) redStats.correct++;
+            }
+            if (whiteAnswered) {
+                whiteStats.total++;
+                if (isWhiteCorrect) whiteStats.correct++;
+            }
+
+            let redPullForce = 0;
+            if (redAnswered && isRedCorrect) {
+                const base = basePullForces[activeQuestion.level];
+                const speedBonus = Math.max(0, Math.round(((15000 - redAnswerTime) / 15000) * maxSpeedBonus));
+                redPullForce = base + speedBonus;
+            } else if (redAnswered && !isRedCorrect) {
+                redPullForce = wrongPenalty;
+            }
+
+            let whitePullForce = 0;
+            if (whiteAnswered && isWhiteCorrect) {
+                const base = basePullForces[activeQuestion.level];
+                const speedBonus = Math.max(0, Math.round(((15000 - whiteAnswerTime) / 15000) * maxSpeedBonus));
+                whitePullForce = base + speedBonus;
+            } else if (whiteAnswered && !isWhiteCorrect) {
+                whitePullForce = wrongPenalty;
+            }
+
+            const netShift = whitePullForce - redPullForce;
+            ropePosition = Math.max(0, Math.min(100, ropePosition + netShift));
+
+            if (isRedCorrect || isWhiteCorrect) {
+                playSynthSound('correct');
+            } else {
+                playSynthSound('wrong');
+            }
+
+            highlightOptionResults('red', correctKey);
+            highlightOptionResults('white', correctKey);
+
+            animateTugOfWar(redPullForce, whitePullForce);
+            updateRopeUI();
+
+            updateFeedbackUI(isRedCorrect, 'red', redAnswerKey);
+            updateFeedbackUI(isWhiteCorrect, 'white', whiteAnswerKey);
+
+            document.getElementById('question-explanation').innerText = activeQuestion.explanation;
+            document.getElementById('round-control-bar').classList.remove('hidden');
+
+            setTimeout(() => {
+                checkWinConditions();
+            }, 1000);
+        }
+
+        function highlightOptionResults(side, correctKey) {
+            const container = document.getElementById(`${side}-options-container`);
+            const buttons = container.querySelectorAll('button');
+            const selectedKey = side === 'red' ? redAnswerKey : whiteAnswerKey;
+
+            buttons.forEach(btn => {
+                const badge = btn.querySelector('span:first-child');
+                const optKey = badge.innerText;
+
+                btn.className = "p-2.5 rounded-xl border text-left text-xs flex items-center gap-1.5 transition-all h-full w-full";
+
+                if (optKey === correctKey) {
+                    btn.classList.add('bg-emerald-900/80', 'border-emerald-500', 'text-emerald-100');
+                    badge.className = "bg-emerald-500 text-slate-900 w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-header";
+                } else if (optKey === selectedKey) {
+                    btn.classList.add('bg-rose-950/80', 'border-rose-500', 'text-rose-100', 'shake-effect');
+                    badge.className = "bg-rose-500 text-slate-900 w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-header";
+                } else {
+                    btn.classList.add('bg-slate-900/40', 'border-slate-800', 'text-slate-500');
+                }
+            });
+        }
+
+        function updateFeedbackUI(isCorrect, side, key) {
+            const feedbackEl = document.getElementById(`${side}-feedback`);
+            if (!key) {
+                feedbackEl.innerText = "Tidak Menjawab! (-5)";
+                feedbackEl.className = "text-[10px] font-bold text-amber-500";
+            } else if (isCorrect) {
+                feedbackEl.innerText = "Benar! Menarik!";
+                feedbackEl.className = "text-[10px] font-bold text-emerald-400";
+            } else {
+                feedbackEl.innerText = "Salah! Tergelincir! (-5)";
+                feedbackEl.className = "text-[10px] font-bold text-rose-500";
+            }
+        }
+
+        function animateTugOfWar(redForce, whiteForce) {
+            const redPullers = document.getElementById('red-pullers');
+            const whitePullers = document.getElementById('white-pullers');
+
+            if (redForce > whiteForce) {
+                redPullers.classList.add('animate-pull-red');
+                setTimeout(() => redPullers.classList.remove('animate-pull-red'), 500);
+            } else if (whiteForce > redForce) {
+                whitePullers.classList.add('animate-pull-white');
+                setTimeout(() => whitePullers.classList.remove('animate-pull-white'), 500);
+            }
+        }
+
+        // Modifikasi updateRopeUI agar tetap bekerja mulus baik dengan SVG maupun tag IMG
+        function updateRopeUI() {
+            const ropeMarker = document.getElementById('rope-marker');
+            ropeMarker.style.left = `${ropePosition}%`;
+
+            const redPullers = document.getElementById('red-pullers');
+            const whitePullers = document.getElementById('white-pullers');
+
+            const offset = (ropePosition - 50) * 1.5;
+            redPullers.style.transform = `translateX(${offset}px)`;
+            whitePullers.style.transform = `translateX(${offset}px)`;
+        }
+
+        function nextRound() {
+            playSynthSound('click');
+            currentQuestionIdx++;
+            loadQuestion();
+        }
+
+        function checkWinConditions() {
+            if (ropePosition <= 15) {
+                triggerVictory(teamRedName, "Merah");
+            } else if (ropePosition >= 85) {
+                triggerVictory(teamWhiteName, "Putih");
+            }
+        }
+
+        function triggerVictory(teamName, sideColor) {
+            clearInterval(timerInterval);
+            playSynthSound('victory');
+            
+            const overlay = document.getElementById('victory-overlay');
+            overlay.classList.remove('hidden');
+
+            const title = document.getElementById('victory-title');
+            const subtitle = document.getElementById('victory-subtitle');
+            
+            title.innerText = `${teamName.toUpperCase()} MENANG!`;
+            
+            if (sideColor === "Merah") {
+                title.className = "text-5xl font-header text-red-500 uppercase tracking-wider mb-2 drop-shadow";
+                subtitle.innerText = "Semangat Persatuan & Nasionalisme mengalir deras!";
+                spawnConfetti('red');
+            } else {
+                title.className = "text-5xl font-header text-white uppercase tracking-wider mb-2 drop-shadow";
+                subtitle.innerText = "Kerja sama tak tertandingi bagai pahlawan kemerdekaan!";
+                spawnConfetti('white');
+            }
+
+            const redAcc = redStats.total > 0 ? Math.round((redStats.correct / redStats.total) * 100) : 0;
+            const whiteAcc = whiteStats.total > 0 ? Math.round((whiteStats.correct / whiteStats.total) * 100) : 0;
+
+            document.getElementById('stat-red-acc').innerText = `${redAcc}%`;
+            document.getElementById('stat-white-acc').innerText = `${whiteAcc}%`;
+        }
+
+        function spawnConfetti(theme) {
+            const holder = document.getElementById('confetti-holder');
+            holder.innerHTML = '';
+            
+            const colors = theme === 'red' ? ['#ef4444', '#fca5a5', '#dc2626'] : ['#f8fafc', '#94a3b8', '#fbbf24'];
+
+            for (let i = 0; i < 60; i++) {
+                const conf = document.createElement('div');
+                conf.className = "absolute rounded-full pointer-events-none";
+                conf.style.width = `${Math.random() * 12 + 6}px`;
+                conf.style.height = `${Math.random() * 12 + 6}px`;
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = `${Math.random() * 100}%`;
+                conf.style.top = `${Math.random() * -20}%`;
+                
+                const duration = Math.random() * 3 + 2;
+                conf.style.transition = `all ${duration}s cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+                
+                holder.appendChild(conf);
+
+                setTimeout(() => {
+                    conf.style.top = '110%';
+                    conf.style.transform = `translateX(${(Math.random() - 0.5) * 300}px) rotate(${Math.random() * 360}deg)`;
+                }, 50);
+            }
+        }
+
+        function resetGame() {
+            playSynthSound('click');
+            document.getElementById('victory-overlay').classList.add('hidden');
+            document.getElementById('lobby-screen').classList.remove('hidden');
+        }
+
+        shuffleQuestions();
+    </script>
+</body>
+</html>
